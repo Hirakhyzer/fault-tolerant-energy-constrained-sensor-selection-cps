@@ -35,7 +35,7 @@ def evaluate(domain: str = "thermal", *, k: int = 1, budget: float | None = None
 
 
 def evaluate_sweep(*, domains=DOMAINS, tolerances=(0, 1, 2),
-                   budgets=(None, 4.0), samples=400, seed=7):
+                   budgets=(None, 0.8, 1.6, 2.8), samples=400, seed=7):
     return {
         "studies": [
             evaluate(domain, k=k, budget=budget, samples=samples, seed=seed)

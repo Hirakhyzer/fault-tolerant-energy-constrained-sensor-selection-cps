@@ -73,9 +73,13 @@ def paired_estimation(model: LinearCPS, selections: dict[str, tuple[str, ...]],
     noises = {s.name: rng.standard_normal((samples, T))*np.sqrt(s.noise_variance)
               for s in model.sensors}
     # One shared nominal observation realization, never regenerate for a policy.
-    clean = {s.name: X @ observability_matrix(
-        model.A, np.asarray(s.row).reshape(1, -1)).T + noises[s.name]
-        for s in model.sensors}
+    clean = {
+        s.name: X @ np.vstack([
+            np.asarray(s.row) @ np.linalg.matrix_power(model.A, t)
+            for t in range(T)
+        ]).T + noises[s.name]
+        for s in model.sensors
+    }
     results = {}
     for label, selection in selections.items():
         selection = tuple(s.name for s in model.chosen(selection))

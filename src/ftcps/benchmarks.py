@@ -5,7 +5,7 @@ import numpy as np
 
 from .model import LinearCPS, Sensor
 
-DOMAINS = ("thermal", "hydraulic", "autonomous")
+DOMAINS = ("thermal", "hydraulic", "autonomous", "repeated_modes")
 
 
 def benchmark(domain: str = "thermal") -> LinearCPS:
@@ -18,6 +18,10 @@ def benchmark(domain: str = "thermal") -> LinearCPS:
     elif domain == "autonomous":
         A = np.array([[1.0, 0.10, 0.0], [0.0, 0.98, 0.04], [0.0, 0.0, 0.91]])
         labels = ("position", "velocity", "heading")
+    elif domain == "repeated_modes":
+        # Repeated eigenvalues require more than a single observation row.
+        A = np.diag([0.92, 0.92, 0.86])
+        labels = ("mode_a", "mode_b", "mode_c")
     else:
         raise ValueError("unknown synthetic domain")
     I = np.eye(len(labels))

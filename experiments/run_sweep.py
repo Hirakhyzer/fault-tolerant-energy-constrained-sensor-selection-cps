@@ -12,7 +12,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--domains", nargs="+", choices=DOMAINS, default=list(DOMAINS))
     parser.add_argument("--tolerances", nargs="+", type=int, default=[0, 1, 2])
-    parser.add_argument("--budgets", nargs="+", default=["none", "4.0"])
+    parser.add_argument("--budgets", nargs="+", default=["none", "0.8", "1.6", "2.8"])
     parser.add_argument("--samples", type=int, default=400)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--output", type=Path, default=Path("artifacts/sweep.json"))
