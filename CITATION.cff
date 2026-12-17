@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Fault-Tolerant Energy-Constrained Sensor Selection for Cyber-Physical Systems"
+message: "Cite this repository and the specific commit used in research."
+type: software
+authors:
+  - family-names: Khyzer
+    given-names: Hira
+repository-code: "https://github.com/Hirakhyzer/fault-tolerant-energy-constrained-sensor-selection-cps"
+version: 0.1.0
+date-released: 2026-12-17
+license: MIT
+keywords:
+  - cyber-physical systems
+  - resilient observability
+  - energy-aware sensing
+  - sensor fault tolerance
+  - combinatorial optimization
