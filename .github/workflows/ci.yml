@@ -32,7 +32,7 @@ jobs:
         run: python experiments/run_sweep.py --samples 70 --output artifacts/ci-sweep.json
       - name: Validate exported research evidence
         run: |
-          python -c "import json; x=json.load(open('artifacts/ci-sweep.json')); assert len(x['studies'])==18; assert all(set(s['solutions'])=={'exact','greedy','local_search'} for s in x['studies']); assert all(not r['feasible'] or (r['certificate']['meets_requirement'] and (s['energy_budget_j'] is None or r['energy_j']<=s['energy_budget_j']+1e-9)) for s in x['studies'] for r in s['solutions'].values())"
+          python -c "import json; x=json.load(open('artifacts/ci-sweep.json')); assert len(x['studies'])==48; assert all(set(s['solutions'])=={'exact','greedy','local_search'} for s in x['studies']); assert all(not r['feasible'] or (r['certificate']['meets_requirement'] and (s['energy_budget_j'] is None or r['energy_j']<=s['energy_budget_j']+1e-9)) for s in x['studies'] for r in s['solutions'].values()); assert any(not s['solutions']['exact']['feasible'] for s in x['studies'])"
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-cps-sweep-python-${{ matrix.python-version }}
