@@ -7,6 +7,7 @@ from .benchmarks import DOMAINS, benchmark
 from .estimation import paired_estimation
 from .model import SelectionConfig
 from .optimize import compare
+from .outages import matched_outages
 
 
 def evaluate(domain: str = "thermal", *, k: int = 1, budget: float | None = None,
@@ -31,6 +32,7 @@ def evaluate(domain: str = "thermal", *, k: int = 1, budget: float | None = None
         },
         "solutions": {name: asdict(s) for name, s in solutions.items()},
         "paired_estimation": {name: asdict(s) for name, s in estimation.items()},
+        "matched_outages": matched_outages(model, selected, config),
     }
 
 

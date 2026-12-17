@@ -32,9 +32,17 @@ Optimality gaps are meaningful only for feasible heuristics and an existing exac
 
 Generate independent initial states x0 from N(0,I) and independent zero-mean Gaussian observation noise for each sensor and discrete time. Stack T-step sensor observations, whiten each by its configured standard deviation, and estimate x0 using the Gaussian prior and batch Bayesian least squares. The estimator knows which sensors are unavailable. There is **no process noise** in the current model; this is not a nonlinear filter or state feedback control study.
 
-The same latent state and pre-generated sensor-noise arrays are reused across compared sensor configurations, avoiding confounding by independent random trajectories. The observation generator computes exactly T model powers for the requested measurement horizon (not necessarily the state dimension). Within each selected configuration, its own possible failure subsets are enumerated and an empirical worst-case is recorded. Since each method may deploy a different set, those worst patterns are **not identically paired global failure scenarios**. Consequently the worst-case RMSE comparison is descriptive and conditional; a future common-cause failure protocol would be needed for matched outage comparisons.
+The same latent state and pre-generated sensor-noise arrays are reused across compared sensor configurations, avoiding confounding by independent random trajectories. The observation generator computes exactly T model powers for the requested measurement horizon (not necessarily the state dimension). Within each selected configuration, its own possible failure subsets are enumerated and an empirical worst-case is recorded. Since each method may deploy a different set, those worst patterns are **not identically paired global failure scenarios**. Consequently the worst-case empirical RMSE comparison is descriptive and conditional. A separate matched global-outage protocol below enables comparisons under identical outage masks.
 
 Metrics include selected modeled sensing energy, number of surviving-observability failure configurations, worst rank/singular diagnostic, per-state RMSE for the selected configuration's worst empirical failure, and Bayesian posterior trace.
+
+### Matched global-outage stress tests
+
+For each configuration, enumerate global failure masks of size 0 through min(k,N), where N is the total number of candidate sensors (not just the deployed sensors). Apply each mask to every feasible method by intersecting it with that method's selected sensor set. For the default eight-candidate models this yields 1, 9, or 37 common scenarios for k=0, 1, or 2. A mask that contains an undeployed sensor has no direct effect on that deployment.
+
+For each surviving subset, calculate the posterior covariance P using the same identity prior, linear dynamics, measurement noise variances, and default observation horizon as the existing estimation protocol. Under these assumptions, trace(P) is the conditional expected squared L2 error of the posterior mean, and sqrt(trace(P)/n) is the root of the expected per-state squared error (not a Monte Carlo estimate). Observability is checked separately with the selection configuration's absolute rank tolerance. JSON evidence records the common failure mask, actual deployed losses, surviving rank and posterior metrics per feasible method, as well as each method's worst expected risk and observable-scenario count.
+
+These are exhaustive bounded-cardinality stress cases, not a probability-weighted reliability model. They do not establish correlated outage probabilities, hardware behavior, or operational safety. The optimization objective and independent-failure certificate remain unchanged.
 
 ## 5. Synthetic CPS benchmarks
 

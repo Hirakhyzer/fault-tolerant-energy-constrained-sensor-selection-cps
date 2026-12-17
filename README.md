@@ -16,6 +16,7 @@ The project distinguishes a **verified, combinatorial fault-tolerance condition*
 - Minimum-energy sensor selection with an exhaustive exact reference, rank-per-joule greedy baseline, and iterative local exchange search.
 - Four illustrative CPS domains: thermal, hydraulic, autonomous, and a deliberately challenging repeated-eigenvalue model.
 - Paired Gaussian batch state estimation using common initial states and pre-generated measurement noise; arbitrary positive observation horizons supported.
+- Matched global-outage stress tests: apply identical candidate-pool sensor failures to each feasible deployment and export analytic Bayesian posterior risk and observability per scenario.
 - A 48-configuration synthetic sensitivity study covering 4 domains × 3 sensor-failure tolerances × 4 sensing-energy budgets (unrestricted, 0.8, 1.6, and 2.8 J).
 - Cross-version regression testing on Python 3.10–3.12, JSON evidence exports, methodology, and citation metadata.
 
